@@ -1,0 +1,61 @@
+// Arquivo de teste para o analisador lexico (Dart)
+// Inclui comentarios, numeros, identificadores, keywords, operadores e simbolos
+
+/*
+Comentario de multiplas linhas para testar o estado COMMENT.
+Deve abranger mais de uma linha e terminar corretamente.
+*/
+print
+stdin.readLineSync
+// Declaracoes e atribuicoes
+int contador = 0;
+double media = 45.67;
+var nome = _usuario1;
+String texto = "Ola, mundo!";
+bool flag = true;
+
+// Identificadores com underline e digitos
+_privateVar = nome + "_sufixo";
+var_123 = 100;
+
+// Operadores aritmeticos e de incremento/decremento
+contador++;
+--contador;
+resultado = 7 ~/ 2; // divisao inteira
+
+// Comparacoes e logicas
+if (a != b) {
+    return a == b;
+} else {
+    return false;
+}
+
+// Deslocamentos e bitwise
+x << 2;
+y >> 1;
+z >>> 3;
+a & b | c ^ d;
+
+// Operadores logicos
+(a && b) || !c;
+
+// Arrays, mapas e parenteses
+[1, 2, 3, 4];
+{"chave": "valor", outra: 10};
+
+// Funcao simples
+Function soma(int a, int b) {
+    return a + b;
+}
+
+// Outros casos para testar tokens isolados
+; , ( ) { } [ ] < <= > >= == != ++ -- + - * / % = & | ^ >>> << >>
+
+// Caracter invalido para testar regra catch-all
+@
+
+// Numero decimal e inteiro juntos
+123 456.789 0 00 007
+
+// Fim do arquivo de testes
+
