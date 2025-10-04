@@ -11,18 +11,19 @@ LETRA   [A-Za-z]
 DIGITO  [0-9]
 
 /* lista de palavras reservadas */
-KEYWORD (abstract|as|assert|async|await|base|break|case|catch|class|const|continue|covariant|default|deferred|do|dynamic|else|enum|export|extends|extension|external|factory|false|final|finally|for|Function|get|hide|if|implements|import|in|interface|is|late|library|mixin|new|null|of|on|operator|part|required|rethrow|return|sealed|set|show|static|super|switch|sync|this|throw|true|try|type|typedef|var|void|when|with|while|yield|int|double|num|BigInt|String|bool|List|Set|Map|Iterable|Runes|Symbol|Record|Object|Never|Null|print|stdin.readLineSync)
+KEYWORD (abstract|as|assert|async|await|base|break|case|catch|class|const|continue|covariant|default|deferred|do|dynamic|else|enum|export|extends|extension|external|factory|false|final|finally|for|Function|get|hide|if|implements|import|in|interface|is|late|library|mixin|new|null|of|on|operator|part|required|rethrow|return|sealed|set|show|static|super|switch|sync|this|throw|true|try|type|typedef|var|void|when|with|while|yield|int|double|num|BigInt|String|bool|List|Set|Map|Iterable|Runes|Symbol|Record|Object|Never|Null|print|stdin\.readLineSync)
 
 /* identificador: começa com letra ou underscore, continua com letra/dígito/underscore */
 VARIAVEL ({LETRA}|_)(({LETRA}|{DIGITO}|_)*) 
 
 %%
+[ \t\r\n ]+                  { /* ignora espaços e quebras de linha */ }
 "//".*                       { printf("comentario de uma linha: %s\n", yytext); }
-
+\/\/.*                       { printf("comentario de uma linha: %s\n", yytext); }
 "/*"                         { BEGIN(COMMENT); /* não imprimimos ainda */ }
+<COMMENT>"*/"                { BEGIN(INITIAL); printf("comentario de multiplas linhas\n"); }
 <COMMENT>[^*]+               { /* dentro do comentário: consome texto */ }
 <COMMENT>"*"+[^*/]*          { /* consome sequências de '*' seguidas */ }
-<COMMENT>"*/"                { BEGIN(INITIAL); printf("comentario de multiplas linhas\n"); }
 
 {DIGITO}+"."{DIGITO}+        { printf("Decimal: %s\n", yytext); }
 {DIGITO}+                    { printf("Inteiro: %s\n", yytext); }
@@ -41,7 +42,7 @@ VARIAVEL ({LETRA}|_)(({LETRA}|{DIGITO}|_)*)
 "||"                         { printf("operador logico OR: %s\n", yytext); }
 "<<"                         { printf("operador de deslocamento para a esquerda: %s\n", yytext); }
 ">>"                         { printf("operador de deslocamento para a direita: %s\n", yytext); }
-">>>"                        { printf("operador de deslocamento para a direita circular: %s\n", yytext); }
+">>>"                        { printf("operador de deslocamento para a direita sem sinal: %s\n", yytext); }
 
 "+"                          { printf("operador de soma: %s\n", yytext); }
 "-"                          { printf("operador de subtracao: %s\n", yytext); }
